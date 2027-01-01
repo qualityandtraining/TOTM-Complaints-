@@ -26,7 +26,6 @@ h1,h2,.btn,.big{font-family:'Baloo 2','Nunito',sans-serif}
 @keyframes angryPulse{to{box-shadow:0 0 0 14px rgba(230,57,70,0)}}
 @keyframes angryShake{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
 @keyframes glowPulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 5px #ffe600,0 0 22px 6px rgba(255,230,0,.85)}50%{box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 7px #ffe600,0 0 34px 12px rgba(255,230,0,.55)}}
-@keyframes pulseBtn{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.25),0 0 0 0 rgba(43,43,0,.35)}50%{box-shadow:0 10px 22px rgba(0,0,0,.25),0 0 0 12px rgba(43,43,0,0)}}
 @keyframes arrowMove{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 .enter{animation:slideIn .5s cubic-bezier(.2,.8,.2,1)}
 .pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.4) both}
@@ -36,6 +35,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 14px;font-weight:700}
 p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .btn{background:#111;color:#fff;border:0;border-radius:999px;padding:13px 42px;font-weight:700;font-size:17px;cursor:pointer;margin-top:26px;transition:transform .15s}
 .btn:hover{background:#333;transform:scale(1.05)}
+.btn .arrow{display:inline-block;margin-left:10px;animation:arrowMove 1s ease-in-out infinite}
 .cover-card{background:#fff;border-radius:28px;padding:clamp(34px,6vw,64px) clamp(24px,6vw,72px);max-width:880px;margin:auto;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.18);animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both;position:relative;overflow:hidden}
 .btn-arrow{font-size:22px;padding:16px 58px;margin-top:8px}
 .cover-image-card{padding:0;overflow:hidden;max-width:880px}
@@ -47,9 +47,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .cover-title .challenge{font-size:clamp(48px,8vw,84px);color:#ffd21f;letter-spacing:-2px;-webkit-text-stroke:3px #111;text-shadow:4px 4px 0 #111;animation:pop .6s .55s cubic-bezier(.2,.9,.3,1.5) both}
 .cover-phrase{font-size:clamp(18px,2.6vw,26px);font-weight:800;margin:18px auto 4px;animation:rise .5s .85s ease both}
 .cover-minions{width:100%;height:auto;display:block;animation:rise .6s 1s ease both}
-.cover-click{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:46%;min-height:64px;background:#2b2b00;color:#fff8d6;border:0;border-radius:999px;cursor:pointer;font-family:'Baloo 2',sans-serif;font-size:clamp(22px,4vw,36px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 10px 22px rgba(0,0,0,.25);animation:rise .5s 1.2s ease both,pulseBtn 1.8s 1.9s ease-in-out infinite;transition:transform .15s,background .15s;z-index:3}
-.cover-click:hover{background:#111;transform:translateX(-50%) scale(1.05)}
-.cover-click .arrow{display:inline-block;animation:arrowMove 1s ease-in-out infinite}
+.cover-btn-wrap{background:#fff;padding:6px 20px 34px;text-align:center}
 .structure-title{text-align:left;font-size:clamp(30px,4.5vw,46px);margin:0}
 .minion-mini{position:absolute;width:74px;height:96px;border-radius:14px;object-fit:cover;border:3px solid #ffe600;box-shadow:0 8px 18px rgba(0,0,0,.20);z-index:0;pointer-events:none;background:#fff}
 .minion-mini.small{width:54px;height:70px}
@@ -112,7 +110,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .confetti{position:absolute;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:.9}}
 @media(max-width:760px){.stage{grid-template-columns:1fr}.person img{width:120px;height:150px}.person:after{width:84px}}
-@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.circle{width:54px;height:54px;font-size:22px}.step-label{font-size:10px;min-height:26px}.step-col{gap:12px}.minion-mini{width:48px;height:62px}.minion-mini.small{width:38px;height:50px}.cover-click{min-height:48px}.cover-title .the{transform:translateX(-64px) rotate(-3deg)}}
+@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.circle{width:54px;height:54px;font-size:22px}.step-label{font-size:10px;min-height:26px}.step-col{gap:12px}.minion-mini{width:48px;height:62px}.minion-mini.small{width:38px;height:50px}.cover-title .the{transform:translateX(-64px) rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,12 +138,12 @@ const scenarios=[
 {country:"Latam",brand:"Betsson",name:"Marco",say:"Quiero un Reclamo formal y una Queja formal. Voy a Denunciar con Abogados. Esto es una Estafa.",contact:"escala el caso mediante RightNow al equipo de CSM e incluye una descripción clara",process:"escala el caso mediante RightNow al equipo de CSM e incluye una descripción clara"},
 {country:"Perú",brand:"Betsson PE",name:"Sofía",say:"¿Quién los regula a ustedes? ¿Cuál es la licencia que manejan?",contact:"csmanagement@betsson.pe",process:"Desafortunadamente, esa información no la manejo, Sofía, pero estoy aquí para ayudarte con tu cuenta o caso"}
 ];
-let C=null,stage=0,depth=0,errors=0,log=[];
+let C=null,stage=0,depth=0,errors=0,log=[],recIndex=0,lastQ=null;
 const app=document.getElementById('app');
 const deco=`<span class="deco" style="width:130px;height:130px;background:#fff;top:-45px;left:-35px"></span><span class="deco" style="width:80px;height:80px;background:#111;bottom:-25px;right:6%;animation-delay:1s"></span><span class="deco" style="width:42px;height:42px;background:#fff;top:12%;right:4%;animation-delay:.5s"></span>`;
 function show(html){app.className='slide'+(depth?' deep'+Math.min(depth,3):'');app.classList.remove('enter');void app.offsetWidth;app.innerHTML=deco+html;app.classList.add('enter');}
 function confetti(){const colors=['#111','#fff','#ff5a5a','#2ec4b6','#4361ee','#ff9f1c'];for(let n=0;n<90;n++){const c=document.createElement('span');c.className='confetti';const s=6+Math.random()*8;c.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*(Math.random()>.5?1:.4)}px;background:${colors[n%colors.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.35}s`;app.appendChild(c);setTimeout(()=>c.remove(),3600);}}
-function newCase(){C=pick(scenarios);stage=0;depth=0;errors=0;log=[];}
+function newCase(){C=pick(scenarios);stage=0;depth=0;errors=0;log=[];recIndex=0;lastQ=null;}
 function score(){return Math.max(0,20-errors);}
 function cover(){
  depth=0;
@@ -155,7 +153,7 @@ function cover(){
    <p class="cover-phrase">¿Preparados para enfrentar a un cliente molesto?</p>
  </div>
  <img class="cover-minions" src="Challengue.png" alt="Minions">
- <button class="cover-click" onclick="structure()"><span>continuar</span><span class="arrow">→</span></button>
+ <div class="cover-btn-wrap rise" style="animation-delay:1.2s"><button class="btn btn-arrow" onclick="structure()">continuar<span class="arrow">→</span></button></div>
  </div>`);
 }
 function structure(){
@@ -192,36 +190,74 @@ function script(){return [
 {say:"Quiero una respuesta concreta, no más vueltas. ¿A dónde escribo y qué sigue?",good:`Lamento no tener la respuesta final ahora, ${C.name}, porque tu caso requiere una revisión completa. Sin embargo, el siguiente paso es este: ${C.process}. El dato correcto para tu marca es ${C.contact}.`,bad:[`Entiendo tu molestia, ${C.name}. Para avanzar más rápido, escribe a csmanagement@betsson.com y menciona que ya hablaste con soporte.`,`Lamento la demora, ${C.name}. Otro departamento tomó esta decisión, pero te informaremos por correo cuando haya novedades.`,`Comprendo, ${C.name}. Según los términos y condiciones, debes esperar la respuesta del regulador antes de seguir.`],why:"Giving a solution/next step: soft skills + noticia + porqué + sin embargo + acción, con el dato correcto según marca o licencia."},
 {say:"Bueno, ¿entonces eso es todo? ¿Qué pasa ahora con mi caso?",good:`Eso es todo por ahora, ${C.name}. Queda registrado tu caso y el siguiente paso ya está en curso. ¿Hay algo más en lo que pueda ayudarte hoy?`,bad:[`Sí, ${C.name}, eso es todo. Tu caso ya quedó resuelto y no necesitas hacer nada más de tu parte. Gracias por escribir.`,`Por ahora sí, ${C.name}. Si no te responden, vuelve a escribir y pide que escalen tu caso a CSM directamente.`,`Eso sería todo. Te informaremos por correo cualquier novedad, no es necesario que sigas en el chat.`],why:"Ciao: resume lo acordado, no prometas que ya se resolvió, no menciones CSM y pregunta si necesita algo más."}
 ];}
-const angry=["¡Eso no me ayuda en nada! Sigo igual que al inicio.","¡Cada vez peor! ¿Me estás escuchando o solo copias plantillas?","¡Ya basta! Quiero a tu supervisor y voy a dejar un reclamo formal.","¡Nadie se hace cargo aquí! Voy a buscar dónde más reclamar."];
+function recovery(){return [
+[
+{say:"¡Ni me saludaste bien! ¿Así atienden en "+C.brand+"?",good:`Tienes razón, ${C.name}, disculpa. Soy tu agente de ${C.brand} y estoy aquí para ayudarte, cuéntame qué pasó.`,bad:[`Disculpa, ${C.name}, pero necesito que te calmes para poder registrar tu reclamo formal ahora mismo.`,`Perdón, ${C.name}. Ya pasé tu caso a revisión, en breve te contactan con la respuesta.`,`Hola de nuevo. ¿Me confirmas tu usuario y el motivo exacto de tu queja para avanzar?`],why:"Recuperación Hola: reconoce el error, vuelve a presentarte y usa su nombre."},
+{say:"Quiero a tu supervisor, contigo no avanzo.",good:`Entiendo, ${C.name}. Antes de eso, permíteme intentarlo yo: soy tu agente de ${C.brand}, cuéntame qué sucedió y lo revisamos juntos.`,bad:[`Claro, ${C.name}, te paso con mi supervisor y dejo nota de que estás muy molesto con el servicio.`,`Mi supervisor no está disponible, ${C.name}, pero puedo escalar tu caso a CSM de inmediato.`,`Entiendo. Si quieres, cierra el chat y vuelve a escribir para que te atienda otra persona.`],why:"Recuperación Hola: contén sin escalar y retoma el saludo personalizado."},
+{say:"Ya no confío, voy a reclamar en otro lado.",good:`Lamento que sientas eso, ${C.name}. Dame la oportunidad de escucharte primero y revisar tu caso contigo paso a paso.`,bad:[`Está bien, ${C.name}, estás en tu derecho. Te dejo el correo general para que reclames donde prefieras.`,`Comprendo, ${C.name}. Según los términos, primero debes agotar esta instancia antes de ir a otro lado.`,`No te preocupes, ${C.name}, tu reclamo ya quedó registrado y te responderán por correo.`],why:"Recuperación Hola: empatía primero, sin mencionar reclamo ni derivar."}
+],
+[
+{say:"¡No me estás escuchando! Te dije una cosa y entendiste otra.",good:`Tienes razón, ${C.name}, déjame corregirlo: ¿me confirmas si el problema es con tu cuenta o con una operación puntual?`,bad:[`Sí te escuché, ${C.name}, el problema ya quedó claro y es un error del sistema, lo dejo registrado.`,`Disculpa, ${C.name}. Repíteme todo desde el inicio con fechas y montos para no equivocarme.`,`Entiendo, ${C.name}. ¿Quieres que te lea los términos que aplican para aclarar el caso?`],why:"Recuperación Trouble shooting: reconoce, pregunta y confirma sin asumir."},
+{say:"¿Para qué me preguntas tanto? ¡Resuélvelo ya!",good:`Te pregunto para no darte una respuesta equivocada, ${C.name}. Con este dato confirmo el problema y sigo con la revisión.`,bad:[`Tienes razón, ${C.name}, dejo de preguntar y paso tu caso directo a CSM para que lo resuelvan.`,`Entiendo, ${C.name}. Sin esos datos no puedo ayudarte, vuelve cuando los tengas completos.`,`Claro, ${C.name}, ya lo resolví: queda registrado y te informaremos por correo.`],why:"Recuperación Trouble shooting: explica el porqué de preguntar, sin prometer resolución."},
+{say:"Esto es una pérdida de tiempo, nadie entiende nada.",good:`Lamento la frustración, ${C.name}. Resumamos juntos: me dijiste que hay un problema y quieres una respuesta clara, ¿es correcto?`,bad:[`Comprendo, ${C.name}. Creo que el cliente quiere cerrar el chat, dejo esa nota en el caso.`,`Tienes razón, ${C.name}, otro departamento debería ver esto, yo no tengo acceso a esa información.`,`Entiendo. ¿Me envías capturas de todo para que otro equipo lo entienda mejor?`],why:"Recuperación Trouble shooting: resume y valida, sin opiniones internas."}
+],
+[
+{say:"Llevo esperando y nadie me dice nada. ¿Sigues ahí?",good:`Sí, ${C.name}, sigo aquí revisando tu historial. Dame un momento más y te confirmo lo que encontré por este chat.`,bad:[`Sí, ${C.name}, ya escalé tu caso a CSM por RightNow y ellos te responderán cuando puedan.`,`Sigo aquí, ${C.name}, pero este caso lo maneja otra área y no puedo darte información todavía.`,`Disculpa la espera, ${C.name}. Creo que tu caso es complicado, dejo esa nota y consulto.`],why:"Recuperación Investigation: avisa que sigues verificando, sin mencionar CSM."},
+{say:"¿Qué estás revisando exactamente? Quiero saber.",good:`Estoy verificando el historial de tu cuenta y los movimientos relacionados, ${C.name}, para darte el siguiente paso correcto.`,bad:[`Estoy revisando con CSM, ${C.name}, ellos tienen la información completa de tu caso.`,`No puedo decirte qué reviso, ${C.name}, es un proceso interno de la compañía.`,`Estoy viendo si el cliente tiene razón, ${C.name}, dame un momento para confirmarlo.`],why:"Recuperación Investigation: transparencia sin revelar procesos internos."},
+{say:"Seguro me estás paseando como todos.",good:`Entiendo que lo sientas así, ${C.name}. No te voy a dejar sin respuesta: sigo en tu caso y te confirmo el avance aquí mismo.`,bad:[`No es así, ${C.name}, ya hice todo lo posible y el resto depende de otro departamento.`,`Comprendo, ${C.name}. Te informaremos por correo cuando haya novedades, puedes cerrar el chat.`,`Lamento eso, ${C.name}. Si quieres, vuelve a escribir más tarde y pide a otro agente.`],why:"Recuperación Investigation: compromiso y presencia, sin derivar."}
+],
+[
+{say:"¡Eso no es una solución! Quiero algo concreto.",good:`Entiendo, ${C.name}. Lo concreto es esto: ${C.process}. El dato correcto para tu marca es ${C.contact}.`,bad:[`Entiendo, ${C.name}. Escribe a csmanagement@betsson.com y ahí te dan la solución definitiva.`,`Comprendo, ${C.name}. Otro departamento decidió esto y no puedo cambiarlo, lo siento.`,`Claro, ${C.name}. Según los términos y condiciones, debes esperar al regulador.`],why:"Recuperación Solution: siguiente paso concreto con el dato correcto de su marca."},
+{say:"¿Y por qué tengo que escribir yo? ¡Háganlo ustedes!",good:`Porque tu caso requiere una revisión completa, ${C.name}, y ese es el canal correcto para que quede registrado. Sin embargo, yo dejo todo anotado desde aquí.`,bad:[`Porque así es el proceso, ${C.name}, si no escribes no se puede hacer nada más por tu caso.`,`Tienes razón, ${C.name}, yo lo escalo a CSM y te aviso cuando ellos respondan.`,`Entiendo, ${C.name}. Entonces espera a que te contactemos por correo en los próximos días.`],why:"Recuperación Solution: noticia + porqué + sin embargo + acción."},
+{say:"Me están dando vueltas otra vez, ya me cansé.",good:`Lamento que se sienta así, ${C.name}. Para no darte vueltas: el siguiente paso es ${C.process}, y el dato es ${C.contact}.`,bad:[`No son vueltas, ${C.name}, es lo que indican los términos y condiciones de tu cuenta.`,`Comprendo, ${C.name}. Mejor cierra el chat y reclama directamente donde prefieras.`,`Entiendo, ${C.name}. Tu caso ya quedó resuelto, no necesitas hacer nada más.`],why:"Recuperación Solution: claridad y soft skills, sin culpar ni prometer de más."}
+],
+[
+{say:"¿Ya me vas a cerrar el chat así nomás?",good:`No, ${C.name}, antes de cerrar confirmemos: tu caso quedó registrado y el siguiente paso está en curso. ¿Necesitas algo más?`,bad:[`Sí, ${C.name}, ya quedó todo resuelto y no necesitas hacer nada más. Gracias por escribir.`,`Por ahora sí, ${C.name}. Si no te responden, vuelve y pide que lo escalen a CSM.`,`Eso sería todo, ${C.name}. Te informaremos por correo, no sigas en el chat.`],why:"Recuperación Ciao: resume, confirma y pregunta si necesita algo más."},
+{say:"No me quedó claro qué sigue, explícame.",good:`Claro, ${C.name}: queda registrado tu caso, el siguiente paso ya está en curso y te confirmarán por el canal indicado. ¿Algo más en lo que te ayude?`,bad:[`Claro, ${C.name}: CSM revisará todo y te responderá la solución final por correo.`,`En resumen, ${C.name}, ya está resuelto y solo debes esperar sin hacer nada.`,`Te explico, ${C.name}: si no hay respuesta, reclama de nuevo desde cero.`],why:"Recuperación Ciao: resumen claro sin mencionar CSM ni prometer resolución."},
+{say:"Bueno... ¿y si nadie me responde?",good:`Entiendo tu preocupación, ${C.name}. Tu caso queda registrado con el siguiente paso en curso, y puedes volver a escribirnos si necesitas seguimiento. ¿Te ayudo en algo más hoy?`,bad:[`Si nadie responde, ${C.name}, pide directamente que escalen tu caso a CSM.`,`No te preocupes, ${C.name}, seguro te responden hoy mismo con la solución final.`,`En ese caso, ${C.name}, tendrías que empezar el reclamo otra vez desde el inicio.`],why:"Recuperación Ciao: contén, resume y deja la puerta abierta."}
+]
+];}
+function currentQ(){
+ if(depth===0) return script()[stage];
+ const pool=recovery()[stage];
+ return pool[recIndex%pool.length];
+}
 function situation(){
- const s=script()[stage];
- show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>
- <h2 class="pop">La situación</h2>
- <div class="chat" style="margin-top:26px"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble big ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div>
+ const s=currentQ();
+ show(`<div class="top rise"><span>${steps[stage][0]}${depth?' · Recuperando nivel '+depth:''} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>
+ <h2 class="pop">${depth?'Recupera la conversación':'La situación'}</h2>
+ <div class="chat" style="margin-top:26px"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble big ${depth?'angry':''}">${s.say}</div></div>
  <div class="thinking"><div class="think-bubble">¿Qué le digo?</div><img src="Agente.jpg" alt="Agente"></div>
  <div class="rise" style="animation-delay:.7s"><button class="btn" onclick="respond()">¿Cómo responderías?</button></div>`);
 }
 function respond(){
- const s=script()[stage];
+ const s=currentQ();
  const opts=shuffle([{t:s.good,ok:1},...s.bad.map(t=>({t,ok:0}))]);
- show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>
- <div class="chat"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div>
+ show(`<div class="top rise"><span>${steps[stage][0]}${depth?' · Recuperando nivel '+depth:''} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>
+ <div class="chat"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble ${depth?'angry':''}">${s.say}</div></div>
  <div class="choices">${opts.map((o,n)=>`<button class="choice" style="animation-delay:${.55+n*.16}s" onclick="answer(${o.ok})"><span>${o.t}</span><span class="radio"></span></button>`).join('')}</div>`);
 }
 function answer(ok){
+  lastQ=currentQ();
   if(ok){
     soundGood();
-    if(depth>0){depth--;log.push(steps[stage][0]+': recuperó un nivel');}
-    else{log.push(steps[stage][0]+': correcto en el camino principal');stage++;}
+    if(depth>0){
+      depth--;recIndex++;
+      log.push(steps[stage][0]+': recuperó un nivel con una pregunta nueva');
+      if(depth===0) stage++;
+    }else{
+      log.push(steps[stage][0]+': correcto en el camino principal');
+      stage++;
+    }
     goodPopup();
   }else{
     soundBad();
-    errors++;depth++;
+    errors++;depth=Math.min(depth+1,3);recIndex++;
     log.push(steps[stage][0]+': error, bajó al nivel '+depth);
     situation();
   }
 }
-function goodPopup(){const s=script()[Math.min(stage,4)];const back=depth===0;show(`<div class="feedback-wrap"><div class="card"><div class="art"><img src="Agente.jpg" alt="Agente"></div><div><h3>${back?'¡Buena elección!':'Vas recuperando la conversación'}</h3><p><strong>Feedback:</strong> ${s.why}</p><p>${back?'Sigues en el camino principal.':'Todavía estás '+depth+' nivel(es) fuera del camino principal.'}</p><button class="btn" onclick="nextStep()">continuar</button></div></div></div>`);confetti();}
+function goodPopup(){const back=depth===0;show(`<div class="feedback-wrap"><div class="card"><div class="art"><img src="Agente.jpg" alt="Agente"></div><div><h3>${back?'¡Buena elección!':'Vas recuperando la conversación'}</h3><p><strong>Feedback:</strong> ${lastQ.why}</p><p>${back?'Volviste al camino principal.':'Todavía estás '+depth+' nivel(es) fuera del camino principal. Sigue una pregunta nueva.'}</p><button class="btn" onclick="nextStep()">continuar</button></div></div></div>`);confetti();}
 function nextStep(){if(stage>=5&&depth===0)result();else situation();}
 function result(){const nota=score();show(`<h2 class="pop">Resultado de la evaluación</h2><div class="big pop" style="animation-delay:.2s">${nota}/20</div><p class="rise" style="animation-delay:.45s">Caso: ${C.name} · ${C.country} · ${C.brand}<br>Errores: ${errors}</p><p class="rise" style="animation-delay:.6s">${nota===20?'Camino principal completo, sin salirte ni una vez.':nota>=16?'Buen manejo, con desvíos recuperados a tiempo.':nota>=11?'Recuperaste el caso, pero el cliente se alejó varias veces.':'El caso se salió del camino principal. Repasa la guía y vuelve a intentarlo.'}</p><div class="step-info rise" style="animation-delay:.75s;text-align:left;background:#fff"><strong>Tu recorrido</strong>${log.map(l=>`<p>• ${l}</p>`).join('')}</div><div class="rise" style="animation-delay:.9s"><button class="btn" onclick="characters()">nuevo caso</button></div>`);if(nota>=16)confetti();}
 let audioCtx=null;
