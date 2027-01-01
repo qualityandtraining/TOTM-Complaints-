@@ -38,13 +38,17 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .cover-card .lead{font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.45;max-width:680px}
 .cover-card .sub{font-weight:800;margin-top:18px}
 .structure-title{text-align:left;font-size:clamp(30px,4.5vw,46px);margin:0}
-.arrow-wrap{margin:44px 0 14px;padding-bottom:34px}
+.arrow-wrap{margin:44px 0 14px;padding-bottom:44px}
 .arrow{position:relative;background:#111;height:92px;display:flex;align-items:center;justify-content:space-around;padding:0 64px 0 34px;clip-path:polygon(0 0,calc(100% - 58px) 0,100% 50%,calc(100% - 58px) 100%,0 100%,30px 50%)}
 .circle{width:62px;height:62px;background:#ffe600;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;cursor:pointer;border:0;flex:0 0 auto;transition:transform .15s}
 .circle:hover{transform:scale(1.12) rotate(-4deg)}
 .circle.active{background:#fff;color:#111;outline:4px solid #ffe600}
-.arrow-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-weight:800;font-size:15px;margin-top:16px;text-align:center}
-.arrow-labels span:nth-child(even){transform:translateY(28px)}
+.arrow-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-weight:800;font-size:15px;margin-top:16px}
+.arrow-labels span:nth-child(1){text-align:left;padding-left:18px}
+.arrow-labels span:nth-child(2){text-align:center;transform:translateY(28px)}
+.arrow-labels span:nth-child(3){text-align:center}
+.arrow-labels span:nth-child(4){text-align:center;transform:translateY(28px);line-height:1.25}
+.arrow-labels span:nth-child(5){text-align:right;padding-right:18px}
 .step-info{background:#fff7cc;border-radius:14px;padding:20px 24px;max-width:680px;margin:0 auto;min-height:104px;width:100%}
 .step-info strong{font-size:22px;font-family:'Baloo 2',sans-serif}
 .stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:20px auto 0;width:100%}
@@ -74,9 +78,9 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .bubble:after{content:'';position:absolute;left:-13px;top:26px;width:18px;height:18px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg)}
 .bubble.big{font-size:19px;padding:22px 24px}
 .bubble.angry{background:#ffe1de}.bubble.angry:after{background:#ffe1de}
-.thinking{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 6px;width:100%;animation:rise .5s .25s ease both}
+.thinking{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 6px;width:100%;animation:rise .5s .25s ease both;justify-content:flex-end;flex-direction:row-reverse}
 .thinking img{width:74px;height:74px;object-fit:cover;object-position:top;border:3px solid #111;border-radius:50%;background:#fff;mix-blend-mode:multiply;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
-.think-dots{display:flex;align-items:flex-end;gap:5px}
+.think-dots{display:flex;align-items:flex-end;gap:5px;flex-direction:row-reverse}
 .think-dots span{background:#fff;border:3px solid #111;border-radius:50%;display:block}
 .think-dots span:nth-child(1){width:10px;height:10px}
 .think-dots span:nth-child(2){width:16px;height:16px}
@@ -97,7 +101,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .confetti{position:absolute;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:.9}}
 @media(max-width:760px){.stage{grid-template-columns:1fr}.person img{width:120px;height:150px}.person:after{width:84px}}
-@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.arrow{height:64px;padding:0 42px 0 24px}.circle{width:42px;height:42px;font-size:18px}.arrow-labels{font-size:10px}.arrow-labels span:nth-child(even){transform:translateY(20px)}}
+@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.arrow{height:64px;padding:0 42px 0 24px}.circle{width:42px;height:42px;font-size:18px}.arrow-labels{font-size:10px}.arrow-labels span:nth-child(2),.arrow-labels span:nth-child(4){transform:translateY(20px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -146,7 +150,7 @@ function structure(){
  <h2 class="structure-title pop">Estructura de la experiencia</h2>
  <div class="arrow-wrap rise" style="animation-delay:.25s">
    <div class="arrow">${steps.map((s,n)=>`<button class="circle" id="c${n}" onclick="showStep(${n})">${n+1}</button>`).join('')}</div>
-   <div class="arrow-labels">${steps.map(s=>`<span>${s[0]}</span>`).join('')}</div>
+   <div class="arrow-labels">${steps.map(s=>`<span>${s[0].replace('Giving a ','Giving a<br>')}</span>`).join('')}</div>
  </div>
  <div class="step-info rise" id="info" style="animation-delay:.5s"><strong>5 pasos para una buena atención</strong><p>Haz click en cada número para conocerlo.</p></div>
  <div class="rise" style="animation-delay:.65s"><button class="btn" onclick="characters()">conocer a los personajes</button></div>
