@@ -37,13 +37,14 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .cover-card h1{font-size:clamp(38px,6vw,64px);line-height:1.05}
 .cover-card .lead{font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.45;max-width:680px}
 .cover-card .sub{font-weight:800;margin-top:18px}
-.arrow-wrap{margin:34px 0 10px;padding-bottom:30px}
-.arrow{position:relative;background:#111;height:64px;display:flex;align-items:center;justify-content:space-around;padding:0 46px 0 18px;clip-path:polygon(0 0,calc(100% - 42px) 0,100% 50%,calc(100% - 42px) 100%,0 100%,22px 50%)}
-.circle{width:44px;height:44px;background:#ffe600;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;cursor:pointer;border:0;flex:0 0 auto;transition:transform .15s}
-.circle:hover{transform:scale(1.14) rotate(-4deg)}
-.circle.active{background:#fff;color:#111;outline:3px solid #ffe600}
-.arrow-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-weight:800;font-size:13px;margin-top:12px}
-.arrow-labels span:nth-child(even){transform:translateY(22px)}
+.structure-title{text-align:left;font-size:clamp(30px,4.5vw,46px);margin:0}
+.arrow-wrap{margin:44px 0 14px;padding-bottom:34px}
+.arrow{position:relative;background:#111;height:92px;display:flex;align-items:center;justify-content:space-around;padding:0 64px 0 34px;clip-path:polygon(0 0,calc(100% - 58px) 0,100% 50%,calc(100% - 58px) 100%,0 100%,30px 50%)}
+.circle{width:62px;height:62px;background:#ffe600;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;cursor:pointer;border:0;flex:0 0 auto;transition:transform .15s}
+.circle:hover{transform:scale(1.12) rotate(-4deg)}
+.circle.active{background:#fff;color:#111;outline:4px solid #ffe600}
+.arrow-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-weight:800;font-size:15px;margin-top:16px;text-align:center}
+.arrow-labels span:nth-child(even){transform:translateY(28px)}
 .step-info{background:#fff7cc;border-radius:14px;padding:20px 24px;max-width:680px;margin:0 auto;min-height:104px;width:100%}
 .step-info strong{font-size:22px;font-family:'Baloo 2',sans-serif}
 .stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:20px auto 0;width:100%}
@@ -64,9 +65,6 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .actor.right .balloon:after{right:-13px;left:auto;transform:rotate(225deg)}
 .top{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:10px;gap:10px;flex-wrap:wrap}
 .tag{background:#fff;border-radius:999px;padding:3px 14px}
-.path{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 18px;font-weight:800;font-size:13px;flex-wrap:wrap}
-.dot{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111}
-.dot.on{background:#111}.dot.bad{background:#e63946}
 .chat{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:760px;margin:10px auto 24px;width:100%}
 .avatar{width:64px;height:64px;flex:0 0 64px;background:#fff;border:3px solid #111;border-radius:50%;display:grid;place-items:center;animation:pop .5s ease both;overflow:hidden;padding:0;position:relative}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;mix-blend-mode:multiply;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
@@ -76,7 +74,14 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .bubble:after{content:'';position:absolute;left:-13px;top:26px;width:18px;height:18px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg)}
 .bubble.big{font-size:19px;padding:22px 24px}
 .bubble.angry{background:#ffe1de}.bubble.angry:after{background:#ffe1de}
-.prompt{font-weight:700;font-size:24px;animation:rise .5s .3s ease both}
+.thinking{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 6px;width:100%;animation:rise .5s .25s ease both}
+.thinking img{width:74px;height:74px;object-fit:cover;object-position:top;border:3px solid #111;border-radius:50%;background:#fff;mix-blend-mode:multiply;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.think-dots{display:flex;align-items:flex-end;gap:5px}
+.think-dots span{background:#fff;border:3px solid #111;border-radius:50%;display:block}
+.think-dots span:nth-child(1){width:10px;height:10px}
+.think-dots span:nth-child(2){width:16px;height:16px}
+.think-dots span:nth-child(3){width:24px;height:24px}
+.think-bubble{background:#fff;border:3px solid #111;border-radius:999px;padding:10px 22px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;animation:bubbleIn .5s .4s ease both}
 .choices{display:grid;gap:14px;max-width:760px;margin:18px auto 0;width:100%;text-align:left}
 .choice{background:#fff;border:0;border-radius:12px;padding:16px 18px;cursor:pointer;display:grid;grid-template-columns:1fr 28px;gap:12px;align-items:center;font-size:15px;line-height:1.45;width:100%;font-family:'Nunito',sans-serif;font-weight:500;animation:rise .5s ease both;transition:transform .15s;word-break:break-word}
 .choice:hover{outline:3px solid #111;transform:scale(1.02)}
@@ -92,7 +97,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .confetti{position:absolute;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:.9}}
 @media(max-width:760px){.stage{grid-template-columns:1fr}.person img{width:120px;height:150px}.person:after{width:84px}}
-@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.arrow{height:52px;padding-right:36px}.circle{width:34px;height:34px;font-size:15px}.arrow-labels{font-size:10px}}
+@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.arrow{height:64px;padding:0 42px 0 24px}.circle{width:42px;height:42px;font-size:18px}.arrow-labels{font-size:10px}.arrow-labels span:nth-child(even){transform:translateY(20px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -127,7 +132,6 @@ function show(html){app.className='slide'+(depth?' deep'+Math.min(depth,3):'');a
 function confetti(){const colors=['#111','#fff','#ff5a5a','#2ec4b6','#4361ee','#ff9f1c'];for(let n=0;n<90;n++){const c=document.createElement('span');c.className='confetti';const s=6+Math.random()*8;c.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*(Math.random()>.5?1:.4)}px;background:${colors[n%colors.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.35}s`;app.appendChild(c);setTimeout(()=>c.remove(),3600);}}
 function newCase(){C=pick(scenarios);stage=0;depth=0;errors=0;log=[];}
 function score(){return Math.max(0,20-errors);}
-function pathHTML(){const dots=steps.map((s,n)=>`<span class="dot ${n<stage?'on':''} ${n===stage&&depth?'bad':''}"></span>`).join('');const where=depth===0?'Camino principal':'Fuera del camino · nivel '+depth;return `<div class="path">${dots}<span>${where} · Nota ${score()}/20</span></div>`;}
 function cover(){
  depth=0;
  show(`<div class="cover-card">
@@ -139,15 +143,13 @@ function cover(){
 }
 function structure(){
  show(`<div class="cover-card">
- <h1 class="pop">The Complaint Challenge</h1>
- <p class="lead rise" style="animation-delay:.15s">¿Listo para enfrentar a un cliente molesto? Toma decisiones, recupera la conversación y demuestra cómo se atiende un reclamo.</p>
- <h2 class="rise" style="text-align:left;max-width:760px;margin:26px auto 0;width:100%;animation-delay:.3s">Estructura de la experiencia</h2>
- <div class="arrow-wrap rise" style="animation-delay:.45s">
+ <h2 class="structure-title pop">Estructura de la experiencia</h2>
+ <div class="arrow-wrap rise" style="animation-delay:.25s">
    <div class="arrow">${steps.map((s,n)=>`<button class="circle" id="c${n}" onclick="showStep(${n})">${n+1}</button>`).join('')}</div>
    <div class="arrow-labels">${steps.map(s=>`<span>${s[0]}</span>`).join('')}</div>
  </div>
- <div class="step-info rise" id="info" style="animation-delay:.7s"><strong>5 pasos para una buena atención</strong><p>Haz click en cada número para conocerlo.</p></div>
- <div class="rise" style="animation-delay:.85s"><button class="btn" onclick="characters()">conocer a los personajes</button></div>
+ <div class="step-info rise" id="info" style="animation-delay:.5s"><strong>5 pasos para una buena atención</strong><p>Haz click en cada número para conocerlo.</p></div>
+ <div class="rise" style="animation-delay:.65s"><button class="btn" onclick="characters()">conocer a los personajes</button></div>
  </div>`);
 }
 function showStep(n){document.querySelectorAll('.circle').forEach(c=>c.classList.remove('active'));document.getElementById('c'+n).classList.add('active');const info=document.getElementById('info');info.innerHTML=`<strong>${steps[n][0]}</strong><p>${steps[n][1]}</p>`;info.classList.remove('pop');void info.offsetWidth;info.classList.add('pop');}
@@ -163,15 +165,22 @@ function characters(){
 }
 function showPerson(k){const b=document.getElementById('b-'+k);b.classList.remove('on');void b.offsetWidth;b.classList.add('on');const p=b.parentElement.querySelector('.person');p.classList.remove('talking');void p.offsetWidth;p.classList.add('talking');}
 function script(){return [
-{say:C.say,ask:"Estás en el paso Hola. ¿Cómo abres?",good:`Hola ${C.name}, soy tu agente de ${C.brand}. Lamento que estés pasando por esto, cuéntame qué sucedió y lo revisamos juntos.`,bad:[`Hola ${C.name}, bienvenido a ${C.brand}. Entiendo tu reclamo, ¿me confirmas tu usuario para revisar tu caso de inmediato?`,`Hola, soy tu agente de ${C.brand}. Lamento la molestia, por favor cálmate y explícame el motivo de tu reclamo formal.`,`Hola ${C.name}, gracias por escribirnos. Como ya mencionaste a la entidad correspondiente, paso tu caso a revisión.`],why:"Hola: saluda con tu nombre, usa el nombre del cliente y no menciones “reclamo” si el cliente no lo mencionó antes."},
-{say:C.say,ask:"Estás en Trouble shooting. ¿Cómo averiguas qué pasa?",good:`Gracias por contarme, ${C.name}. Para asegurarme de entenderte bien, ¿el problema principal es con tu cuenta o con una operación puntual?`,bad:[`Entiendo, ${C.name}. ¿Me repites todo desde el inicio con fechas, montos y capturas para poder ayudarte?`,`Claro, ${C.name}. Ya entendí el problema, es un error del sistema y lo dejo registrado para que lo revisen.`,`Comprendo tu molestia. ¿Quieres que te explique los términos y condiciones que aplican a este caso?`],why:"Trouble shooting: haz preguntas, escucha y confirma que entendiste, sin asumir la causa ni pedir que repita todo."},
-{say:"¿Y? ¿Estás revisando algo o me vas a dejar esperando?",ask:"Estás en Investigation. ¿Qué haces mientras revisas?",good:`Estoy revisando tu caso ahora, ${C.name}. Dame un momento para verificar el historial y te confirmo el siguiente paso por aquí mismo.`,bad:[`Estoy revisando tu caso y ya lo escalé a CSM por RightNow, ellos te responderán cuando tengan la respuesta final.`,`Dame un momento, creo que el cliente quiere una respuesta rápida, así que dejo esa nota y consulto con mi supervisor.`,`Estoy verificando, pero este caso lo maneja otra área, así que no puedo darte información hasta que ellos respondan.`],why:"Investigation: avisa que estás verificando, en RightNow escribe un resumen sin opiniones y nunca digas que escalaste a CSM."},
-{say:"Quiero una respuesta concreta, no más vueltas. ¿A dónde escribo y qué sigue?",ask:"Estás en Giving a solution/next step. ¿Qué respondes?",good:`Lamento no tener la respuesta final ahora, ${C.name}, porque tu caso requiere una revisión completa. Sin embargo, el siguiente paso es este: ${C.process}. El dato correcto para tu marca es ${C.contact}.`,bad:[`Entiendo tu molestia, ${C.name}. Para avanzar más rápido, escribe a csmanagement@betsson.com y menciona que ya hablaste con soporte.`,`Lamento la demora, ${C.name}. Otro departamento tomó esta decisión, pero te informaremos por correo cuando haya novedades.`,`Comprendo, ${C.name}. Según los términos y condiciones, debes esperar la respuesta del regulador antes de seguir.`],why:"Giving a solution/next step: soft skills + noticia + porqué + sin embargo + acción, con el dato correcto según marca o licencia."},
-{say:"Bueno, ¿entonces eso es todo? ¿Qué pasa ahora con mi caso?",ask:"Estás en Ciao. ¿Cómo cierras?",good:`Eso es todo por ahora, ${C.name}. Queda registrado tu caso y el siguiente paso ya está en curso. ¿Hay algo más en lo que pueda ayudarte hoy?`,bad:[`Sí, ${C.name}, eso es todo. Tu caso ya quedó resuelto y no necesitas hacer nada más de tu parte. Gracias por escribir.`,`Por ahora sí, ${C.name}. Si no te responden, vuelve a escribir y pide que escalen tu caso a CSM directamente.`,`Eso sería todo. Te informaremos por correo cualquier novedad, no es necesario que sigas en el chat.`],why:"Ciao: resume lo acordado, no prometas que ya se resolvió, no menciones CSM y pregunta si necesita algo más."}
+{say:C.say,good:`Hola ${C.name}, soy tu agente de ${C.brand}. Lamento que estés pasando por esto, cuéntame qué sucedió y lo revisamos juntos.`,bad:[`Hola ${C.name}, bienvenido a ${C.brand}. Entiendo tu reclamo, ¿me confirmas tu usuario para revisar tu caso de inmediato?`,`Hola, soy tu agente de ${C.brand}. Lamento la molestia, por favor cálmate y explícame el motivo de tu reclamo formal.`,`Hola ${C.name}, gracias por escribirnos. Como ya mencionaste a la entidad correspondiente, paso tu caso a revisión.`],why:"Hola: saluda con tu nombre, usa el nombre del cliente y no menciones “reclamo” si el cliente no lo mencionó antes."},
+{say:C.say,good:`Gracias por contarme, ${C.name}. Para asegurarme de entenderte bien, ¿el problema principal es con tu cuenta o con una operación puntual?`,bad:[`Entiendo, ${C.name}. ¿Me repites todo desde el inicio con fechas, montos y capturas para poder ayudarte?`,`Claro, ${C.name}. Ya entendí el problema, es un error del sistema y lo dejo registrado para que lo revisen.`,`Comprendo tu molestia. ¿Quieres que te explique los términos y condiciones que aplican a este caso?`],why:"Trouble shooting: haz preguntas, escucha y confirma que entendiste, sin asumir la causa ni pedir que repita todo."},
+{say:"¿Y? ¿Estás revisando algo o me vas a dejar esperando?",good:`Estoy revisando tu caso ahora, ${C.name}. Dame un momento para verificar el historial y te confirmo el siguiente paso por aquí mismo.`,bad:[`Estoy revisando tu caso y ya lo escalé a CSM por RightNow, ellos te responderán cuando tengan la respuesta final.`,`Dame un momento, creo que el cliente quiere una respuesta rápida, así que dejo esa nota y consulto con mi supervisor.`,`Estoy verificando, pero este caso lo maneja otra área, así que no puedo darte información hasta que ellos respondan.`],why:"Investigation: avisa que estás verificando, en RightNow escribe un resumen sin opiniones y nunca digas que escalaste a CSM."},
+{say:"Quiero una respuesta concreta, no más vueltas. ¿A dónde escribo y qué sigue?",good:`Lamento no tener la respuesta final ahora, ${C.name}, porque tu caso requiere una revisión completa. Sin embargo, el siguiente paso es este: ${C.process}. El dato correcto para tu marca es ${C.contact}.`,bad:[`Entiendo tu molestia, ${C.name}. Para avanzar más rápido, escribe a csmanagement@betsson.com y menciona que ya hablaste con soporte.`,`Lamento la demora, ${C.name}. Otro departamento tomó esta decisión, pero te informaremos por correo cuando haya novedades.`,`Comprendo, ${C.name}. Según los términos y condiciones, debes esperar la respuesta del regulador antes de seguir.`],why:"Giving a solution/next step: soft skills + noticia + porqué + sin embargo + acción, con el dato correcto según marca o licencia."},
+{say:"Bueno, ¿entonces eso es todo? ¿Qué pasa ahora con mi caso?",good:`Eso es todo por ahora, ${C.name}. Queda registrado tu caso y el siguiente paso ya está en curso. ¿Hay algo más en lo que pueda ayudarte hoy?`,bad:[`Sí, ${C.name}, eso es todo. Tu caso ya quedó resuelto y no necesitas hacer nada más de tu parte. Gracias por escribir.`,`Por ahora sí, ${C.name}. Si no te responden, vuelve a escribir y pide que escalen tu caso a CSM directamente.`,`Eso sería todo. Te informaremos por correo cualquier novedad, no es necesario que sigas en el chat.`],why:"Ciao: resume lo acordado, no prometas que ya se resolvió, no menciones CSM y pregunta si necesita algo más."}
 ];}
 const angry=["¡Eso no me ayuda en nada! Sigo igual que al inicio.","¡Cada vez peor! ¿Me estás escuchando o solo copias plantillas?","¡Ya basta! Quiero a tu supervisor y voy a dejar un reclamo formal.","¡Nadie se hace cargo aquí! Voy a buscar dónde más reclamar."];
-function situation(){const s=script()[stage];show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>${pathHTML()}<h2 class="pop">La situación</h2><div class="chat" style="margin-top:26px"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble big ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div><div class="rise" style="animation-delay:.7s"><button class="btn" onclick="respond()">¿Cómo responderías?</button></div>`);}
-function respond(){const s=script()[stage];const opts=shuffle([{t:s.good,ok:1},...s.bad.map(t=>({t,ok:0}))]);show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>${pathHTML()}<div class="chat"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div><div class="prompt">¿Cómo responderías?</div><p class="rise" style="animation-delay:.4s;font-weight:700">${depth?'Recupera la conversación para volver al camino principal.':s.ask}</p><div class="choices">${opts.map((o,n)=>`<button class="choice" style="animation-delay:${.55+n*.16}s" onclick="answer(${o.ok})"><span>${o.t}</span><span class="radio"></span></button>`).join('')}</div>`);}
+function situation(){const s=script()[stage];show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div><h2 class="pop">La situación</h2><div class="chat" style="margin-top:26px"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble big ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div><div class="rise" style="animation-delay:.7s"><button class="btn" onclick="respond()">¿Cómo responderías?</button></div>`);}
+function respond(){
+ const s=script()[stage];
+ const opts=shuffle([{t:s.good,ok:1},...s.bad.map(t=>({t,ok:0}))]);
+ show(`<div class="top rise"><span>${steps[stage][0]} · ${C.name} · ${C.country}</span><span class="tag">${C.brand}</span></div>
+ <div class="chat"><div class="avatar ${depth?'angry':''}"><img src="Cliente.png" alt="${C.name}"></div><div class="bubble ${depth?'angry':''}">${depth?angry[Math.min(depth-1,3)]:s.say}</div></div>
+ <div class="thinking"><img src="Agente.jpg" alt="Agente pensando"><div class="think-dots"><span></span><span></span><span></span></div><div class="think-bubble">¿Qué le digo?</div></div>
+ <div class="choices">${opts.map((o,n)=>`<button class="choice" style="animation-delay:${.55+n*.16}s" onclick="answer(${o.ok})"><span>${o.t}</span><span class="radio"></span></button>`).join('')}</div>`);
+}
 function answer(ok){
   if(ok){
     soundGood();
