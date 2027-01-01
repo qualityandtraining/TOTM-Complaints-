@@ -46,9 +46,8 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .cover-title .complaint{font-size:clamp(48px,8vw,84px);color:#111;letter-spacing:-2px;animation:rise .55s .3s ease both}
 .cover-title .challenge{font-size:clamp(48px,8vw,84px);color:#ffd21f;letter-spacing:-2px;-webkit-text-stroke:3px #111;text-shadow:4px 4px 0 #111;animation:pop .6s .55s cubic-bezier(.2,.9,.3,1.5) both}
 .cover-phrase{font-size:clamp(18px,2.6vw,26px);font-weight:800;margin:18px auto 4px;animation:rise .5s .85s ease both}
-.cover-crop{overflow:hidden;aspect-ratio:1.55;background:#fff}
-.cover-crop .cover-image{width:100%;height:auto;display:block;transform:translateY(-42%)}
-.cover-click{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:46%;min-height:64px;background:#2b2b00;color:#fff8d6;border:0;border-radius:999px;cursor:pointer;font-family:'Baloo 2',sans-serif;font-size:clamp(22px,4vw,36px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 10px 22px rgba(0,0,0,.25);animation:rise .5s 1.05s ease both,pulseBtn 1.8s 1.7s ease-in-out infinite;transition:transform .15s,background .15s;z-index:3}
+.cover-minions{width:100%;height:auto;display:block;animation:rise .6s 1s ease both}
+.cover-click{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:46%;min-height:64px;background:#2b2b00;color:#fff8d6;border:0;border-radius:999px;cursor:pointer;font-family:'Baloo 2',sans-serif;font-size:clamp(22px,4vw,36px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 10px 22px rgba(0,0,0,.25);animation:rise .5s 1.2s ease both,pulseBtn 1.8s 1.9s ease-in-out infinite;transition:transform .15s,background .15s;z-index:3}
 .cover-click:hover{background:#111;transform:translateX(-50%) scale(1.05)}
 .cover-click .arrow{display:inline-block;animation:arrowMove 1s ease-in-out infinite}
 .structure-title{text-align:left;font-size:clamp(30px,4.5vw,46px);margin:0}
@@ -144,7 +143,7 @@ function cover(){
    <h1 class="cover-title"><span class="the">The</span><span class="complaint">Complaint</span><span class="challenge">Challenge</span></h1>
    <p class="cover-phrase">¿Listo para enfrentar a un cliente molesto?</p>
  </div>
- <div class="cover-crop"><img class="cover-image" src="Challengue.jpeg" alt="Minions"></div>
+ <img class="cover-minions" src="Minions.jpeg" alt="Minions">
  <button class="cover-click" onclick="structure()" aria-label="continuar"><span class="arrow">→</span></button>
  </div>`);
 }
