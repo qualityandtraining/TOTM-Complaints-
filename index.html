@@ -108,7 +108,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .feedback-wrap.wrong{background:#a4133c}
 .card{background:#fff;border-radius:14px;padding:28px;max-width:820px;margin:auto;display:grid;grid-template-columns:190px 1fr;gap:26px;text-align:left;align-items:center;width:100%;animation:pop .5s cubic-bezier(.2,.9,.3,1.35) both}
 .art{background:#ffe600;border-radius:10px;min-height:190px;display:grid;place-items:center;overflow:hidden;padding:0}
-.art img{width:100%;height:100%;max-height:240px;object-fit:contain;display:block;mix-blend-mode:multiply;animation:pop .6s .15s cubic-bezier(.2,.9,.3,1.6) both,sway 3s .8s ease-in-out infinite;transform-origin:bottom center}
+.art img{width:100%;height:100%;max-height:240px;object-fit:cover;display:block;mix-blend-mode:normal;animation:pop .6s .15s cubic-bezier(.2,.9,.3,1.6) both}
 .card h3{margin:0 0 10px;font-size:20px;line-height:1.35;font-family:'Baloo 2',sans-serif}
 .card p{margin:6px 0;font-size:14px}
 .card .btn{margin-top:16px}
@@ -144,12 +144,12 @@ const scenarios=[
 {country:"Latam",brand:"Betsson",name:"Marco",intro:"Quiero que me tomen en serio de una vez.",say:"Quiero un Reclamo formal y una Queja formal. Voy a Denunciar con Abogados. Esto es una Estafa.",contact:"escala el caso mediante RightNow al equipo de CSM e incluye una descripción clara",process:"escala el caso mediante RightNow al equipo de CSM e incluye una descripción clara"},
 {country:"Perú",brand:"Betsson PE",name:"Sofía",intro:"Tengo una duda y quiero una respuesta clara.",say:"¿Quién los regula a ustedes? ¿Cuál es la licencia que manejan?",contact:"csmanagement@betsson.pe",process:"Desafortunadamente, esa información no la manejo, Sofía, pero estoy aquí para ayudarte con tu cuenta o caso"}
 ];
-let C=null,stage=0,depth=0,errors=0,log=[],recIndex=0,lastQ=null;
+let C=null,stage=0,depth=0,errors=0,log=[],recIndex=0,lastQ=null,lastStage=0;
 const app=document.getElementById('app');
 const deco=`<span class="deco" style="width:130px;height:130px;background:#fff;top:-45px;left:-35px"></span><span class="deco" style="width:80px;height:80px;background:#111;bottom:-25px;right:6%;animation-delay:1s"></span><span class="deco" style="width:42px;height:42px;background:#fff;top:12%;right:4%;animation-delay:.5s"></span>`;
 function show(html){app.className='slide'+(depth?' deep'+Math.min(depth,3):'');app.classList.remove('enter');void app.offsetWidth;app.innerHTML=deco+html;app.classList.add('enter');}
 function confetti(){const colors=['#111','#fff','#ff5a5a','#2ec4b6','#4361ee','#ff9f1c'];for(let n=0;n<90;n++){const c=document.createElement('span');c.className='confetti';const s=6+Math.random()*8;c.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*(Math.random()>.5?1:.4)}px;background:${colors[n%colors.length]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.35}s`;app.appendChild(c);setTimeout(()=>c.remove(),3600);}}
-function newCase(){C=pick(scenarios);stage=0;depth=0;errors=0;log=[];recIndex=0;lastQ=null;}
+function newCase(){C=pick(scenarios);stage=0;depth=0;errors=0;log=[];recIndex=0;lastQ=null;lastStage=0;}
 function score(){return Math.max(0,20-errors);}
 function cover(){
  depth=0;
@@ -252,7 +252,7 @@ function respond(){
  <div class="choices">${opts.map((o,n)=>`<button class="choice" style="animation-delay:${.55+n*.16}s" onclick="answer(${o.ok})"><span>${o.t}</span><span class="radio"></span></button>`).join('')}</div>`);
 }
 function answer(ok){
-  lastQ=currentQ();
+  lastQ=currentQ();lastStage=stage;
   if(ok){
     soundGood();
     if(depth>0){
@@ -271,8 +271,15 @@ function answer(ok){
     wrongPopup();
   }
 }
-function goodPopup(){const back=depth===0;show(`<div class="feedback-wrap"><div class="card"><div class="art"><img src="Acierto.gif" alt="Acierto"></div><div><h3>${back?'¡Buena elección!':'Vas recuperando la conversación'}</h3><p><strong>Feedback:</strong> ${lastQ.why}</p><p>${back?'Volviste al camino principal.':'Todavía estás '+depth+' nivel(es) fuera del camino principal. Sigue una pregunta nueva.'}</p><button class="btn" onclick="nextStep()">continuar</button></div></div></div>`);confetti();}
-function wrongPopup(){show(`<div class="feedback-wrap wrong"><div class="card"><div class="art"><img src="Error.gif" alt="Error"></div><div><h3>¡Ahhh! Esa no era</h3><p><strong>Feedback:</strong> ${lastQ.why}</p><p>El cliente se molestó más. Estás en el nivel ${depth} fuera del camino principal, recupera la conversación.</p><button class="btn" onclick="situation()">continuar</button></div></div></div>`);}
+const fbData=[
+{goodSay:"Gracias por escucharme, así sí da gusto hablar.",badSay:"¡Ni me saludaste bien! ¿Así atienden aquí?",good:["Demostraste <strong>empatía</strong>","Creaste una <strong>primera impresión positiva</strong>"],bad:["No usaste el <strong>nombre del cliente</strong>","Mencionaste <strong>reclamo</strong> antes que él"]},
+{goodSay:"Exacto, eso es lo que me pasó.",badSay:"¡No me estás escuchando! Te dije otra cosa.",good:["Hiciste <strong>preguntas</strong>","Confirmaste que <strong>entendiste el problema</strong>"],bad:["Asumiste la <strong>causa</strong>","Pediste que repita <strong>todo desde el inicio</strong>"]},
+{goodSay:"Bueno, espero. Gracias por avisarme.",badSay:"¿Sigues ahí? Nadie me dice nada.",good:["Avisaste que estás <strong>verificando</strong>","Diste un <strong>tiempo exacto</strong>"],bad:["Mencionaste <strong>CSM</strong>","Dejaste al cliente <strong>sin respuesta</strong>"]},
+{goodSay:"Ojalá, porque ya llevo bastante tiempo esperando y necesito saber qué pasó con mi dinero.",badSay:"¡Eso no es una solución! Quiero algo concreto.",good:["Demostraste <strong>empatía</strong>","Tomaste una <strong>acción inmediata</strong>"],bad:["Culpaste a <strong>otra área</strong>","Diste un dato <strong>incorrecto</strong> para su marca"]},
+{goodSay:"Perfecto, quedo atento. Gracias.",badSay:"¿Ya me vas a cerrar el chat así nomás?",good:["Resumiste lo <strong>acordado</strong>","Preguntaste si tiene <strong>alguna duda</strong>"],bad:["Prometiste que ya se <strong>resolvió</strong>","Mencionaste <strong>CSM</strong> al cerrar"]}
+];
+function goodPopup(){const back=depth===0;const f=fbData[lastStage];show(`<div class="feedback-wrap"><div class="card"><div class="art"><img src="acierto.gif" alt="Acierto"></div><div><h3>${f.goodSay}</h3><p><strong>Feedback:</strong> ¡Buena elección! ${lastQ.why}</p>${f.good.map(p=>`<p>• ${p}</p>`).join('')}<p>${back?'Volviste al camino principal.':'Todavía estás '+depth+' nivel(es) fuera del camino principal.'}</p><button class="btn" onclick="nextStep()">continuar</button></div></div></div>`);confetti();}
+function wrongPopup(){const f=fbData[lastStage];show(`<div class="feedback-wrap wrong"><div class="card"><div class="art"><img src="error.gif" alt="Error"></div><div><h3>${f.badSay}</h3><p><strong>Feedback:</strong> Esa no era. ${lastQ.why}</p>${f.bad.map(p=>`<p>• ${p}</p>`).join('')}<p>Estás en el nivel ${depth} fuera del camino principal, recupera la conversación.</p><button class="btn" onclick="situation()">continuar</button></div></div></div>`);}
 function nextStep(){if(stage>=5&&depth===0)result();else situation();}
 function result(){const nota=score();show(`<h2 class="pop">Resultado de la evaluación</h2><div class="big pop" style="animation-delay:.2s">${nota}/20</div><p class="rise" style="animation-delay:.45s">Caso: ${C.name} · ${C.country} · ${C.brand}<br>Errores: ${errors}</p><p class="rise" style="animation-delay:.6s">${nota===20?'Camino principal completo, sin salirte ni una vez.':nota>=16?'Buen manejo, con desvíos recuperados a tiempo.':nota>=11?'Recuperaste el caso, pero el cliente se alejó varias veces.':'El caso se salió del camino principal. Repasa la guía y vuelve a intentarlo.'}</p><div class="step-info rise" style="animation-delay:.75s;text-align:left;background:#fff"><strong>Tu recorrido</strong>${log.map(l=>`<p>• ${l}</p>`).join('')}</div><div class="rise" style="animation-delay:.9s"><button class="btn" onclick="characters()">nuevo caso</button></div>`);if(nota>=16)confetti();}
 let audioCtx=null;
