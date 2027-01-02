@@ -175,11 +175,12 @@ function structure(){
 function showStep(n){document.querySelectorAll('.circle').forEach(c=>c.classList.remove('active'));document.getElementById('c'+n).classList.add('active');const info=document.getElementById('info');info.innerHTML=`<strong>${steps[n][0]}</strong><p>${steps[n][1]}</p>`;info.classList.remove('pop');void info.offsetWidth;info.classList.add('pop');}
 function characters(){
  newCase();
+ const agentIntro=pick(["Agente.jpg","Agente1.jpg","Agente2.jpg"]);
  show(`<h2 class="pop">Inicio de la conversación</h2>
  <p class="rise" style="animation-delay:.15s">Tu caso de hoy: <strong>${C.name}</strong> · ${C.country} · ${C.brand}</p>
  <div class="stage">
  <div class="actor"><button class="person" style="animation-delay:.3s" onclick="showPerson('client')"><img src="Cliente.png" alt="Cliente">Cliente</button><div class="balloon" id="b-client"><strong>${C.name}</strong>${C.intro}</div></div>
- <div class="actor right"><button class="person" style="animation-delay:.5s" onclick="showPerson('agent')"><img src="Agente.jpg" alt="Agente">Agente</button><div class="balloon" id="b-agent"><strong>Agente</strong>Eres tú. Atiende el caso aplicando los 5 pasos.</div></div>
+ <div class="actor right"><button class="person" style="animation-delay:.5s" onclick="showPerson('agent')"><img src="${agentIntro}" alt="Agente">Agente</button><div class="balloon" id="b-agent"><strong>Agente</strong>Eres tú. Atiende el caso aplicando los 5 pasos.</div></div>
  </div>
  <div class="rise" style="animation-delay:.85s"><button class="btn" onclick="situation()">comenzar la interacción</button></div>`);
 }
