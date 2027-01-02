@@ -24,6 +24,7 @@ h1,h2,.btn,.big{font-family:'Baloo 2','Nunito',sans-serif}
 @keyframes shadowPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}50%{transform:translateX(-50%) scale(.82);opacity:.55}}
 @keyframes talk{0%,100%{transform:scale(1)}50%{transform:scale(1.05) translateY(-4px)}}
 @keyframes angryShake{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes angryPulse{to{box-shadow:0 0 0 14px rgba(230,57,70,0)}}
 @keyframes glowPulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 5px #ffe600,0 0 22px 6px rgba(255,230,0,.85)}50%{box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 7px #ffe600,0 0 34px 12px rgba(255,230,0,.55)}}
 @keyframes arrowMove{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 @keyframes thinkFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
@@ -81,8 +82,9 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .top{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:10px;gap:10px;flex-wrap:wrap}
 .tag{background:#fff;border-radius:999px;padding:3px 14px}
 .chat{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:760px;margin:10px auto 24px;width:100%}
-.avatar{width:84px;height:84px;flex:0 0 84px;background:transparent;border:0;border-radius:0;display:grid;place-items:center;animation:pop .5s ease both;overflow:visible;padding:0;position:relative}
-.avatar img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;mix-blend-mode:multiply;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.avatar{width:88px;height:88px;flex:0 0 88px;background:#fff;border:3px solid #111;border-radius:50%;display:grid;place-items:center;animation:pop .5s ease both;overflow:hidden;padding:8px;position:relative}
+.avatar img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;display:block;mix-blend-mode:multiply;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.avatar.angry{border-color:#e63946;box-shadow:0 0 0 0 rgba(230,57,70,.55);animation:angryPulse 1s ease-out infinite}
 .avatar.angry img{animation:angryShake .45s ease-in-out infinite}
 .bubble{background:#fff;border:3px solid #111;border-radius:20px;padding:16px 18px;font-size:16px;line-height:1.45;font-weight:500;animation:bubbleIn .5s .15s ease both;transform-origin:left bottom;position:relative}
 .bubble:after{content:'';position:absolute;left:-13px;top:26px;width:18px;height:18px;background:#fff;border-left:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg)}
@@ -113,7 +115,7 @@ p{margin:8px auto;max-width:720px;line-height:1.5;font-weight:500}
 .confetti{position:absolute;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:.9}}
 @media(max-width:760px){.stage{grid-template-columns:1fr}.person img{width:120px;height:150px}.person:after{width:84px}}
-@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.circle{width:54px;height:54px;font-size:22px}.step-label{font-size:10px;min-height:26px}.step-col{gap:12px}.structure-minion{width:104px;bottom:82px;right:1%}.structure-card .step-info{max-width:calc(100% - 92px)}.cover-title .the{transform:translateX(-64px) rotate(-3deg)}.avatar{width:68px;height:68px;flex:0 0 68px}.think-bubble{width:138px;height:84px;margin-right:28px}}
+@media(max-width:640px){.slide{min-height:auto}.card{grid-template-columns:1fr}.art{min-height:130px}.circle{width:54px;height:54px;font-size:22px}.step-label{font-size:10px;min-height:26px}.step-col{gap:12px}.structure-minion{width:104px;bottom:82px;right:1%}.structure-card .step-info{max-width:calc(100% - 92px)}.cover-title .the{transform:translateX(-64px) rotate(-3deg)}.avatar{width:72px;height:72px;flex:0 0 72px;padding:7px}.think-bubble{width:138px;height:84px;margin-right:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
