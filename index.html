@@ -182,7 +182,18 @@ function characters(){
  <div class="actor"><button class="person" style="animation-delay:.3s" onclick="showPerson('client')"><img src="Cliente.png" alt="Cliente">Cliente</button><div class="balloon" id="b-client"><strong>${C.name}</strong>${C.intro}</div></div>
  <div class="actor right"><button class="person" style="animation-delay:.5s" onclick="showPerson('agent')"><img src="${agentIntro}" alt="Agente">Agente</button><div class="balloon" id="b-agent"><strong>Agente</strong>Eres tú. Atiende el caso aplicando los 5 pasos.</div></div>
  </div>
- <div class="rise" style="animation-delay:.85s"><button class="btn" onclick="situation()">comenzar la interacción</button></div>`);
+ <div class="rise" style="animation-delay:.85s"><button class="btn" id="startBtn" onclick="startInteraction()">comenzar la interacción</button></div>`);
+}
+function startInteraction(){
+ const client=document.getElementById('b-client');
+ const agent=document.getElementById('b-agent');
+ if(!client.classList.contains('on')||!agent.classList.contains('on')){
+   if(!client.classList.contains('on')) showPerson('client');
+   if(!agent.classList.contains('on')) setTimeout(()=>showPerson('agent'),350);
+   document.getElementById('startBtn').textContent='ahora sí, comenzar';
+   return;
+ }
+ situation();
 }
 function showPerson(k){const b=document.getElementById('b-'+k);b.classList.remove('on');void b.offsetWidth;b.classList.add('on');const p=b.parentElement.querySelector('.person');p.classList.remove('talking');void p.offsetWidth;p.classList.add('talking');}
 function script(){return [
